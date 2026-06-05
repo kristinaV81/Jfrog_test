@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fct_package_adoption_activity
+    description: Daily package adoption and trend signals aggregated from artifact download events.
+    columns:
+      - name: activity_date
+        description: Calendar date of package download activity.
+      - name: repo_id
+        description: Repository identifier. Uses repository_path from artifact events as the closest available repository identifier.
+      - name: package_key
+        description: Package id, for example com.example:lib or churn-model.
+      - name: package_type
+        description: Package type such as docker, ml_model, or generic. Not available from artifact events in the provided context, so currently populated as null.
+      - name: download_count
+        description: Number of package download events on this day for this repository and package.
+      - name: unique_downloaders
+        description: Number of distinct users who downloaded this package on this day for this repository.
+      - name: package_create_at
+        description: Calendar date when the package was created, derived from the earliest artifact_created_at value available in download events.
